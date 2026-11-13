@@ -1,17 +1,7 @@
 /* ===== Resume CSS - Print-first A4 Layout ===== */
 
-/* Design tokens (from portfolio site) */
-:root {
-    --primary: #2563eb;         /* Tech Blue */
-    --secondary: #1e40af;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --bg-subtle: #f8fafc;
-    --bg-white: #ffffff;
-    --accent-subtle: #eff6ff;
-}
+/* Design tokens, shared with the main site */
+@import url('../css/tokens.css');
 
 /* Page setup */
 @page {
@@ -101,11 +91,7 @@ body {
 .section-title {
     font-size: 13pt;
     font-weight: 700;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding-bottom: 0.3rem;
-    border-bottom: 2px solid var(--primary);
+    color: var(--text-primary);
     margin-bottom: 0.8rem;
 }
 
@@ -194,36 +180,6 @@ body {
     color: var(--primary);
 }
 
-/* Project tags */
-.project-tags {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-    flex-wrap: wrap;
-}
-
-.project-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.15rem 0.6rem;
-    background: var(--accent-subtle);
-    border: 1px solid rgba(37, 99, 235, 0.25);
-    border-radius: 4px;
-    font-size: 8pt;
-    font-weight: 600;
-    color: var(--primary);
-}
-
-.tag-badge {
-    background: var(--primary);
-    color: white;
-    padding: 0.05rem 0.35rem;
-    border-radius: 3px;
-    font-size: 7pt;
-    font-weight: 600;
-}
-
 /* ===== PUBLICATIONS ===== */
 .publication-list {
     padding-left: 1.2rem;
@@ -253,7 +209,6 @@ body {
 
 .pub-venue {
     font-size: 8.5pt;
-    font-style: italic;
     color: var(--text-muted);
     margin-top: 0.05rem;
 }

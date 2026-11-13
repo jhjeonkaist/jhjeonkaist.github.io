@@ -1,71 +1,18 @@
-// Theme Toggle
-const themeToggle = document.querySelector('.theme-toggle');
-const body = document.body;
-
-// Check for saved theme preference; default is light mode
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-    // stay in dark mode (no class added)
-    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-} else {
-    body.classList.add('light-mode');
-    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-}
-
-themeToggle.addEventListener('click', () => {
-    body.classList.toggle('light-mode');
-    const isLight = body.classList.contains('light-mode');
-    themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-});
-
-// Mobile Navigation Toggle
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('.nav-menu');
+// Mobile navigation toggle
+const navToggle = document.querySelector('.masthead-toggle');
+const navMenu = document.querySelector('.masthead-links');
 
 navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    navToggle.classList.toggle('active');
+    navMenu.classList.toggle('is-active');
+    navToggle.classList.toggle('is-active');
 });
 
 // Close mobile menu when clicking a link
-document.querySelectorAll('.nav-menu a').forEach(link => {
+document.querySelectorAll('.masthead-links a').forEach(link => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        navToggle.classList.remove('active');
+        navMenu.classList.remove('is-active');
+        navToggle.classList.remove('is-active');
     });
-});
-
-// Scroll Animations with Intersection Observer
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all fade-in elements
-document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-});
-
-// Navbar background on scroll
-const navbar = document.querySelector('.navbar');
-
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 50) {
-        navbar.classList.add('navbar-scrolled');
-    } else {
-        navbar.classList.remove('navbar-scrolled');
-    }
 });
 
 // Smooth scroll for anchor links
@@ -88,7 +35,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Active navigation link based on scroll position
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-menu a');
+const navLinks = document.querySelectorAll('.masthead-links a');
 
 window.addEventListener('scroll', () => {
     let current = '';
@@ -103,21 +50,9 @@ window.addEventListener('scroll', () => {
     });
 
     navLinks.forEach(link => {
-        link.classList.remove('active');
+        link.classList.remove('is-active');
         if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
+            link.classList.add('is-active');
         }
     });
 });
-
-// Hide scroll indicator after scrolling
-const scrollIndicator = document.querySelector('.scroll-indicator');
-if (scrollIndicator) {
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 100) {
-            scrollIndicator.style.opacity = '0';
-        } else {
-            scrollIndicator.style.opacity = '1';
-        }
-    });
-}

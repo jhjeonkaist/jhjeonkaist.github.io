@@ -1,0 +1,12 @@
+/* Shared color tokens — single source of truth for index.html (light mode) and resume/resume.html */
+:root {
+    --primary: #2563eb;
+    --secondary: #1e40af;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-subtle: #f8fafc;
+    --bg-white: #ffffff;
+    --accent-subtle: #eff6ff;
+}
