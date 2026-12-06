@@ -87,7 +87,8 @@ a:hover { text-decoration-color: currentColor; }
 }
 
 /* ===== Cover (hero) ===== */
-.cover { padding: var(--space-3xl) 0 var(--space-xs); }
+.cover { padding: var(--space-3xl) 0 var(--space-3xl); }
+@media (max-width: 48rem) { .cover { padding-bottom: var(--space-2xl); } }
 .cover-grid {
   max-width: var(--container-hero); margin-inline: auto; padding-inline: var(--gutter);
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center;
