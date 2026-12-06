@@ -96,8 +96,12 @@ a:hover { text-decoration-color: currentColor; }
 .cover-name {
   font-size: var(--text-display); line-height: 1.04; margin: 0 0 var(--space-xs); overflow-wrap: break-word; min-width: 0;
 }
-.cover-kicker { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-accent-text); letter-spacing: 0.02em; margin: 0; }
-.cover-lede { font-size: var(--text-lead); font-weight: 600; color: var(--color-ink-2); max-width: 36ch; margin: var(--space-md) 0 var(--space-xl); line-height: 1.5; }
+.cover-lede { font-size: var(--text-lead); font-weight: 600; color: var(--color-ink-2); max-width: 36ch; margin: var(--space-md) 0 var(--space-lg); line-height: 1.5; }
+.cover-proof { list-style: none; margin: 0 0 var(--space-xl); padding: 0; max-width: 46ch; }
+.cover-proof li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); line-height: 1.45; }
+.cover-proof li:first-child { border-top-color: var(--color-ink); }
+.cover-proof .num { font-family: var(--font-outlier); color: var(--color-muted); }
+.cover-proof a { color: var(--color-ink); }
 .cover-actions { display: inline-flex; gap: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
 .cover-actions a {
   display: flex; align-items: center; gap: var(--space-xs);
